@@ -14,7 +14,7 @@
 
 <body class="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-white dark:from-emerald-900 dark:via-teal-900 dark:to-black text-gray-900 dark:text-white transition-colors duration-300">
 
-    <!-- Background Blur -->
+ 
     <div class="fixed inset-0 overflow-hidden pointer-events-none">
         <div class="absolute w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl -top-20 -left-20"></div>
         <div class="absolute w-96 h-96 bg-teal-500/20 rounded-full blur-3xl bottom-0 right-0"></div>
@@ -24,11 +24,10 @@
 
         <section class="w-full max-w-5xl bg-white/60 dark:bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl border border-emerald-900/10 dark:border-white/20 p-8">
 
-            <!-- Top Bar: Greeting + Controls -->
             <div class="flex justify-between items-start mb-6">
 
                 <p id="greeting" class="text-lg md:text-xl font-medium text-emerald-700 dark:text-emerald-200 hidden">
-                    <!-- Greeting appears here -->
+            
                 </p>
                 <div id="greetingSpacer"></div>
 
@@ -55,7 +54,7 @@
 
             </div>
 
-            <!-- Header -->
+         
             <div class="text-center">
 
                 <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-500 shadow-lg mb-5 text-4xl">
@@ -72,7 +71,6 @@
 
             </div>
 
-            <!-- Search -->
             <div class="mt-10">
 
                 <label class="block mb-3 text-lg">
@@ -99,7 +97,6 @@
 
             </div>
 
-            <!-- Loading -->
             <div id="loading" class="hidden text-center mt-10">
 
                 <div class="animate-spin h-12 w-12 border-4 border-emerald-400 border-t-transparent rounded-full mx-auto"></div>
@@ -110,7 +107,6 @@
 
             </div>
 
-            <!-- Current Hadith -->
             <div id="hadithContainer" class="mt-10 hidden">
 
                 <div class="bg-white/60 dark:bg-white/10 rounded-2xl p-8 border border-emerald-900/10 dark:border-white/20">
@@ -165,7 +161,6 @@
 
     </main>
 
-    <!-- Name Modal -->
     <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm px-4">
 
         <div class="w-full max-w-md bg-white dark:bg-emerald-950 rounded-2xl shadow-2xl border border-emerald-900/10 dark:border-white/20 p-8 text-center">
@@ -198,7 +193,6 @@
 
     </div>
 
-    <!-- Saved Hadiths Modal -->
     <div id="savedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm px-4 py-10">
 
         <div class="w-full max-w-2xl max-h-full bg-white dark:bg-emerald-950 rounded-2xl shadow-2xl border border-emerald-900/10 dark:border-white/20 flex flex-col overflow-hidden">
@@ -233,16 +227,9 @@
                 id="savedList"
                 class="space-y-5 p-6 overflow-y-auto text-gray-900 dark:text-white"
             >
-
-                <!-- Saved hadiths will appear here -->
-
             </div>
-
         </div>
-
     </div>
-
     <script src="script.js"></script>
-
 </body>
 </html>
