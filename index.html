@@ -3,21 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hadith Generator</title>
+    <title>HadithPulse</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
 </head>
 
-<body class="min-h-screen bg-gradient-to-br from-emerald-900 via-teal-900 to-black text-white">
+<body class="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-white dark:from-emerald-900 dark:via-teal-900 dark:to-black text-gray-900 dark:text-white transition-colors duration-300">
 
     <!-- Background Blur -->
-    <div class="absolute inset-0 overflow-hidden">
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
         <div class="absolute w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl -top-20 -left-20"></div>
         <div class="absolute w-96 h-96 bg-teal-500/20 rounded-full blur-3xl bottom-0 right-0"></div>
     </div>
 
     <main class="relative z-10 flex items-center justify-center min-h-screen px-4 py-10">
 
-        <section class="w-full max-w-5xl bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/20 p-8">
+        <section class="w-full max-w-5xl bg-white/60 dark:bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl border border-emerald-900/10 dark:border-white/20 p-8">
+
+            <!-- Top Bar: Greeting + Controls -->
+            <div class="flex justify-between items-start mb-6">
+
+                <p id="greeting" class="text-lg md:text-xl font-medium text-emerald-700 dark:text-emerald-200 hidden">
+                    <!-- Greeting appears here -->
+                </p>
+                <div id="greetingSpacer"></div>
+
+                <div class="flex gap-3 ml-auto">
+
+                    <button
+                        id="themeToggle"
+                        title="Toggle light/dark mode"
+                        class="w-11 h-11 flex items-center justify-center rounded-xl bg-white/50 dark:bg-white/10 border border-emerald-900/10 dark:border-white/20 hover:bg-white/80 dark:hover:bg-white/20 transition text-xl"
+                    >
+                        🌙
+                    </button>
+
+                    <button
+                        id="savedBtn"
+                        title="View saved hadiths"
+                        class="w-11 h-11 flex items-center justify-center rounded-xl bg-white/50 dark:bg-white/10 border border-emerald-900/10 dark:border-white/20 hover:bg-white/80 dark:hover:bg-white/20 transition text-xl relative"
+                    >
+                        ❤️
+                        <span id="savedCount" class="hidden absolute -top-2 -right-2 bg-emerald-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+
+                </div>
+
+            </div>
 
             <!-- Header -->
             <div class="text-center">
@@ -27,10 +63,10 @@
                 </div>
 
                 <h1 class="text-4xl md:text-5xl font-bold">
-                    Hadith Generator
+                    HadithPulse
                 </h1>
 
-                <p class="text-emerald-200 mt-3">
+                <p class="text-emerald-700 dark:text-emerald-200 mt-3">
                     Search authentic collections and discover beautiful sayings of Prophet Muhammad ﷺ
                 </p>
 
@@ -49,7 +85,7 @@
                         id="hadithInput"
                         type="text"
                         placeholder="Example: bukhari, muslim, abudawud..."
-                        class="flex-1 px-5 py-4 rounded-xl bg-white/10 border border-white/20 placeholder-gray-300 outline-none focus:border-emerald-400 transition duration-300"
+                        class="flex-1 px-5 py-4 rounded-xl bg-white/60 dark:bg-white/10 border border-emerald-900/10 dark:border-white/20 placeholder-gray-500 dark:placeholder-gray-300 outline-none focus:border-emerald-400 transition duration-300"
                     >
 
                     <button
@@ -68,36 +104,36 @@
 
                 <div class="animate-spin h-12 w-12 border-4 border-emerald-400 border-t-transparent rounded-full mx-auto"></div>
 
-                <p class="mt-4 text-emerald-200">
+                <p class="mt-4 text-emerald-700 dark:text-emerald-200">
                     Fetching Hadith...
                 </p>
 
             </div>
 
             <!-- Current Hadith -->
-            <div id="hadithContainer" class="mt-10">
+            <div id="hadithContainer" class="mt-10 hidden">
 
-                <div class="bg-white/10 rounded-2xl p-8 border border-white/20">
+                <div class="bg-white/60 dark:bg-white/10 rounded-2xl p-8 border border-emerald-900/10 dark:border-white/20">
 
                     <div class="flex justify-between items-center mb-6">
 
-                        <span class="bg-emerald-500 px-4 py-2 rounded-full text-sm">
+                        <span class="bg-emerald-500 px-4 py-2 rounded-full text-sm text-white">
                             Random Hadith
                         </span>
 
-                        <span class="text-emerald-300">
+                        <span class="text-emerald-700 dark:text-emerald-300">
                             Authentic
                         </span>
 
                     </div>
 
-                    <p id="hadithText" class="leading-9 text-lg text-gray-100">
+                    <p id="hadithText" class="leading-9 text-lg text-gray-800 dark:text-gray-100">
                         Your hadith will appear here...
                     </p>
 
                     <div class="mt-8 flex flex-col md:flex-row justify-between gap-4 md:items-center">
 
-                        <p id="reference" class="text-emerald-300">
+                        <p id="reference" class="text-emerald-700 dark:text-emerald-300">
                             Reference
                         </p>
 
@@ -105,14 +141,14 @@
 
                             <button
                                 id="saveBtn"
-                                class="bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded-lg transition"
+                                class="bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded-lg transition text-white"
                             >
                                 ❤️ Save
                             </button>
 
                             <button
                                 id="copyBtn"
-                                class="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-lg transition"
+                                class="bg-white/50 dark:bg-white/10 hover:bg-white/80 dark:hover:bg-white/20 px-5 py-2 rounded-lg transition"
                             >
                                 📋 Copy
                             </button>
@@ -125,41 +161,88 @@
 
             </div>
 
-            <!-- Saved Hadiths -->
-            <div class="mt-12">
+        </section>
 
-                <div class="flex justify-between items-center mb-5">
+    </main>
 
-                    <h2 class="text-2xl font-bold">
-                        ❤️ Saved Hadiths
-                    </h2>
+    <!-- Name Modal -->
+    <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+
+        <div class="w-full max-w-md bg-white dark:bg-emerald-950 rounded-2xl shadow-2xl border border-emerald-900/10 dark:border-white/20 p-8 text-center">
+
+            <div class="text-4xl mb-3">📖</div>
+
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                Assalamu Alaykum!
+            </h2>
+
+            <p class="mt-2 text-gray-600 dark:text-emerald-200">
+                What's your name? We'd love to greet you properly.
+            </p>
+
+            <input
+                id="nameInput"
+                type="text"
+                placeholder="Enter your name"
+                class="mt-5 w-full px-5 py-3 rounded-xl bg-emerald-50 dark:bg-white/10 border border-emerald-900/10 dark:border-white/20 placeholder-gray-500 dark:placeholder-gray-300 outline-none focus:border-emerald-400 transition text-gray-900 dark:text-white"
+            >
+
+            <button
+                id="nameSubmitBtn"
+                class="mt-5 w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl transition"
+            >
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Saved Hadiths Modal -->
+    <div id="savedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm px-4 py-10">
+
+        <div class="w-full max-w-2xl max-h-full bg-white dark:bg-emerald-950 rounded-2xl shadow-2xl border border-emerald-900/10 dark:border-white/20 flex flex-col overflow-hidden">
+
+            <div class="flex justify-between items-center p-6 border-b border-emerald-900/10 dark:border-white/20">
+
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    ❤️ Saved Hadiths
+                </h2>
+
+                <div class="flex gap-3">
 
                     <button
                         id="clearBtn"
-                        class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg"
+                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm"
                     >
                         Clear All
                     </button>
 
-                </div>
-
-                <div
-                    id="savedList"
-                    class="space-y-5"
-                >
-
-                    <!-- Saved hadiths will appear here -->
+                    <button
+                        id="closeSavedModal"
+                        class="w-9 h-9 flex items-center justify-center rounded-lg bg-emerald-50 dark:bg-white/10 hover:bg-emerald-100 dark:hover:bg-white/20 text-gray-900 dark:text-white"
+                    >
+                        ✕
+                    </button>
 
                 </div>
 
             </div>
 
-        </section>
+            <div
+                id="savedList"
+                class="space-y-5 p-6 overflow-y-auto text-gray-900 dark:text-white"
+            >
 
-    </main>
+                <!-- Saved hadiths will appear here -->
+
+            </div>
+
+        </div>
+
+    </div>
 
     <script src="script.js"></script>
 
 </body>
 </html>
-```

@@ -1,9 +1,9 @@
-
 const input = document.getElementById("hadithInput");
 const searchBtn = document.getElementById("searchBtn");
 
 const loading = document.getElementById("loading");
 
+const hadithContainer = document.getElementById("hadithContainer");
 const hadithText = document.getElementById("hadithText");
 const reference = document.getElementById("reference");
 
@@ -13,7 +13,134 @@ const saveBtn = document.getElementById("saveBtn");
 const savedList = document.getElementById("savedList");
 const clearBtn = document.getElementById("clearBtn");
 
+const savedBtn = document.getElementById("savedBtn");
+const savedCount = document.getElementById("savedCount");
+const savedModal = document.getElementById("savedModal");
+const closeSavedModal = document.getElementById("closeSavedModal");
+
+const themeToggle = document.getElementById("themeToggle");
+
+const nameModal = document.getElementById("nameModal");
+const nameInput = document.getElementById("nameInput");
+const nameSubmitBtn = document.getElementById("nameSubmitBtn");
+const greeting = document.getElementById("greeting");
+
 let currentHadith = null;
+
+// ===========================
+// Theme (Light / Dark Mode)
+// ===========================
+
+function initTheme() {
+
+    const savedTheme = localStorage.getItem("theme");
+
+    const prefersDark = window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    const isDark = savedTheme
+        ? savedTheme === "dark"
+        : prefersDark;
+
+    setTheme(isDark);
+
+}
+
+function setTheme(isDark) {
+
+    document.documentElement.classList.toggle("dark", isDark);
+
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+
+}
+
+themeToggle.addEventListener("click", () => {
+
+    const isDark = !document.documentElement.classList.contains("dark");
+
+    setTheme(isDark);
+
+});
+
+// ===========================
+// Name / Greeting
+// ===========================
+
+function initGreeting() {
+
+    const savedName = localStorage.getItem("userName");
+
+    if (savedName) {
+
+        showGreeting(savedName);
+
+        closeNameModal();
+
+    } else {
+
+        openNameModal();
+
+    }
+
+}
+
+function openNameModal() {
+
+    nameModal.classList.remove("hidden");
+
+    nameModal.classList.add("flex");
+
+}
+
+function closeNameModal() {
+
+    nameModal.classList.add("hidden");
+
+    nameModal.classList.remove("flex");
+
+}
+
+function showGreeting(name) {
+
+    greeting.textContent = `Assalamu Alaykum, ${name} 👋`;
+
+    greeting.classList.remove("hidden");
+
+}
+
+function submitName() {
+
+    const name = nameInput.value.trim();
+
+    if (!name) {
+
+        nameInput.focus();
+
+        return;
+
+    }
+
+    localStorage.setItem("userName", name);
+
+    showGreeting(name);
+
+    closeNameModal();
+
+}
+
+nameSubmitBtn.addEventListener("click", submitName);
+
+nameInput.addEventListener("keydown", (e) => {
+
+    if (e.key === "Enter") {
+
+        submitName();
+
+    }
+
+});
 
 // ===========================
 // Fetch Hadith
@@ -25,15 +152,21 @@ async function getHadith() {
 
     if (!collection) {
 
-        hadithText.textContent = "Please enter a collection name.";
+        hadithContainer.classList.add("hidden");
+
+        hadithText.textContent = "";
 
         reference.textContent = "";
+
+        currentHadith = null;
 
         return;
 
     }
 
     loading.classList.remove("hidden");
+
+    hadithContainer.classList.add("hidden");
 
     hadithText.textContent = "";
 
@@ -75,14 +208,20 @@ async function getHadith() {
 
         reference.textContent = currentHadith.reference;
 
+        hadithContainer.classList.remove("hidden");
+
     }
 
     catch (error) {
+
+        currentHadith = null;
 
         hadithText.textContent =
             "Invalid collection. Try: bukhari, muslim, abudawud, tirmidhi, ibnmajah, nasai or malik.";
 
         reference.textContent = "";
+
+        hadithContainer.classList.remove("hidden");
 
         console.error(error);
 
@@ -107,6 +246,24 @@ input.addEventListener("keydown", function (e) {
     if (e.key === "Enter") {
 
         getHadith();
+
+    }
+
+});
+
+// Clear displayed hadith when the input is cleared
+
+input.addEventListener("input", function () {
+
+    if (input.value.trim() === "") {
+
+        hadithContainer.classList.add("hidden");
+
+        hadithText.textContent = "";
+
+        reference.textContent = "";
+
+        currentHadith = null;
 
     }
 
@@ -175,6 +332,40 @@ saveBtn.addEventListener("click", () => {
 });
 
 // ===========================
+// Saved Hadiths Modal
+// ===========================
+
+function openSavedModal() {
+
+    savedModal.classList.remove("hidden");
+
+    savedModal.classList.add("flex");
+
+}
+
+function closeSavedModalFn() {
+
+    savedModal.classList.add("hidden");
+
+    savedModal.classList.remove("flex");
+
+}
+
+savedBtn.addEventListener("click", openSavedModal);
+
+closeSavedModal.addEventListener("click", closeSavedModalFn);
+
+savedModal.addEventListener("click", (e) => {
+
+    if (e.target === savedModal) {
+
+        closeSavedModalFn();
+
+    }
+
+});
+
+// ===========================
 // Display Saved Hadiths
 // ===========================
 
@@ -186,13 +377,27 @@ function renderSavedHadiths() {
 
     ) || [];
 
+    // Update the heart badge count
+
+    if (saved.length > 0) {
+
+        savedCount.textContent = saved.length;
+
+        savedCount.classList.remove("hidden");
+
+    } else {
+
+        savedCount.classList.add("hidden");
+
+    }
+
     savedList.innerHTML = "";
 
     if (saved.length === 0) {
 
         savedList.innerHTML = `
 
-        <div class="bg-white/10 rounded-xl p-5 text-center text-gray-300">
+        <div class="bg-emerald-50 dark:bg-white/10 rounded-xl p-5 text-center text-gray-500 dark:text-gray-300">
 
             No saved hadiths yet.
 
@@ -208,7 +413,7 @@ function renderSavedHadiths() {
 
         savedList.innerHTML += `
 
-        <div class="bg-white/10 border border-white/20 rounded-2xl p-6">
+        <div class="bg-emerald-50 dark:bg-white/10 border border-emerald-900/10 dark:border-white/20 rounded-2xl p-6">
 
             <p class="leading-8">
 
@@ -216,7 +421,7 @@ function renderSavedHadiths() {
 
             </p>
 
-            <p class="mt-4 text-emerald-300">
+            <p class="mt-4 text-emerald-700 dark:text-emerald-300">
 
                 ${item.reference}
 
@@ -228,7 +433,7 @@ function renderSavedHadiths() {
 
                     onclick="copySaved(${index})"
 
-                    class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
 
                 >
 
@@ -240,7 +445,7 @@ function renderSavedHadiths() {
 
                     onclick="deleteSaved(${index})"
 
-                    class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg"
+                    class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg"
 
                 >
 
@@ -321,7 +526,11 @@ clearBtn.addEventListener("click", () => {
 });
 
 // ===========================
-// Load Saved Hadiths
+// Init
 // ===========================
+
+initTheme();
+
+initGreeting();
 
 renderSavedHadiths();
